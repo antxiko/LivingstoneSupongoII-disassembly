@@ -1,0 +1,90 @@
+0x0103  # el cargador salta aqui
+0x0136  # estado inicial
+0x9253  # la interrupcion, en 0x0038
+0x9285  # el gancho H.TIMI
+0x68E4  # rutina del tipo 35
+0x6937  # rutina del tipo 33
+0x6964  # rutina del tipo 34
+0x6974  # estado, de la tabla 0x12BA
+0x69E2  # estado, de la tabla 0x12BC
+0x69F5  # estado, de la tabla 0x12BE
+0x6A12  # estado, de la tabla 0x12C0
+0x6A23  # rutina del tipo 22
+0x6AA3  # estado, de la tabla 0x12B6
+0x6AAF  # estado, de la tabla 0x12B8
+0x6ABE  # rutina del tipo 23
+0x6AC5  # estado, de la tabla 0x12B2
+0x6AE3  # estado, de la tabla 0x12B4
+0x6AF0  # estado, de la tabla 0x12AE
+0x6B0A  # estado, de la tabla 0x12B0
+0x6B1E  # rutina del tipo 28
+0x6B29  # rutina del tipo 26
+0x6B72  # estado, de la tabla 0x12AA
+0x6B89  # estado, de la tabla 0x12AC
+0x6BA9  # estado, de la tabla 0x12A4
+0x6BD9  # estado, de la tabla 0x12A6
+0x6BEA  # estado, de la tabla 0x12A8
+0x6C0E  # estado, de la tabla 0x12A0
+0x6C37  # estado, de la tabla 0x12A2
+0x6C7A  # estado, de la tabla 0x129A
+0x6CC7  # estado, de la tabla 0x129C
+0x6CE0  # estado, de la tabla 0x129E
+0x6CEF  # rutina del tipo 20
+0x6D03  # rutina del tipo 15
+0x6D08  # rutina del tipo 16
+0x6D36  # estado, de la tabla 0x1296
+0x6D43  # estado, de la tabla 0x1298
+0x6D51  # rutina del tipo 13
+0x6DBE  # rutina del tipo 11
+0x6E28  # estado, de la tabla 0x1292
+0x6E45  # estado, de la tabla 0x1294
+0x6E8C  # estado, de la tabla 0x1290
+0x6EDD  # estado, de la tabla 0x1282
+0x6F3F  # estado, de la tabla 0x1284
+0x6F53  # estado, de la tabla 0x127A
+0x6F69  # estado, de la tabla 0x127C
+0x6FA9  # estado, de la tabla 0x1286
+0x6FB6  # estado, de la tabla 0x127E
+0x6FDE  # estado, de la tabla 0x1280
+0x7060  # estado, de la tabla 0x1288
+0x7080  # estado, de la tabla 0x128A
+0x711F  # estado, de la tabla 0x128C
+0x719A  # estado, de la tabla 0x128E
+0x71BF  # rutina del tipo 6
+0x7467  # rutina del tipo 12
+0x747F  # rutina del tipo 8
+0x74FA  # rutina del tipo 31
+0x74FF  # rutina del tipo 32
+0x7511  # rutina del tipo 19
+0x7516  # rutina del tipo 25
+0x751D  # rutina del tipo 30
+0x752D  # rutina del tipo 10
+0x7555  # rutina del tipo 27
+0x7587  # rutina del tipo 0
+0x7825  # estado, de la tabla 0x1266
+0x7903  # estado, de la tabla 0x1268
+0x7912  # estado, de la tabla 0x126A
+0x7921  # estado, de la tabla 0x126C
+0x794C  # estado, de la tabla 0x126E
+0x796C  # estado, de la tabla 0x1270
+0x7980  # estado, de la tabla 0x1272
+0x7998  # estado, de la tabla 0x1274
+0x79B5  # estado, de la tabla 0x1276
+0x7A04  # estado, de la tabla 0x1278
+0x90BE  # orden de la partitura, de la tabla 0x8E53
+0x90CE  # orden de la partitura, de la tabla 0x8E55
+0x911A  # orden de la partitura, de la tabla 0x8E5D
+0x9125  # orden de la partitura, de la tabla 0x8E5F
+0x9138  # orden de la partitura, de la tabla 0x8E61
+0x914B  # orden de la partitura, de la tabla 0x8E63
+0x9157  # orden de la partitura, de la tabla 0x8E6D
+0x916D  # orden de la partitura, de la tabla 0x8E65
+0x9192  # orden de la partitura, de la tabla 0x8E67
+0x91C9  # orden de la partitura, de la tabla 0x8E69
+0x91D6  # orden de la partitura, de la tabla 0x8E6B
+0x9204  # orden de la partitura, de la tabla 0x8E59
+0x9221  # orden de la partitura, de la tabla 0x8E57
+0x922A  # orden de la partitura, de la tabla 0x8E5B
+0x9247  # orden de la partitura, de la tabla 0x8E51
+0x7A27  # rutina de un objeto del nivel
+0x7A48  # rutina de un objeto del nivel

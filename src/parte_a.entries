@@ -1,0 +1,100 @@
+0x0103  # el cargador salta aqui
+0x2EE5  # estado inicial
+0x8C0D  # la interrupcion, en 0x0038
+0x8C3F  # el gancho H.TIMI
+0x414F  # rutina del tipo 28
+0x417C  # estado, de la tabla 0x339E
+0x41AA  # estado, de la tabla 0x33A0
+0x41C2  # estado, de la tabla 0x33A2
+0x41CD  # estado, de la tabla 0x339C
+0x41FA  # rutina del tipo 24
+0x4254  # rutina del tipo 23
+0x425A  # estado, de la tabla 0x3396
+0x4293  # estado, de la tabla 0x3398
+0x42A3  # estado, de la tabla 0x339A
+0x42BB  # estado, de la tabla 0x3394
+0x42C5  # estado, de la tabla 0x3390
+0x42E4  # estado, de la tabla 0x3392
+0x42FF  # estado, de la tabla 0x3386
+0x433D  # estado, de la tabla 0x3388
+0x4345  # estado, de la tabla 0x338A
+0x4371  # estado, de la tabla 0x338C
+0x4383  # estado, de la tabla 0x338E
+0x43B4  # estado, de la tabla 0x3372
+0x43DC  # estado, de la tabla 0x3374
+0x43E7  # estado, de la tabla 0x3376
+0x442D  # estado, de la tabla 0x3378
+0x444B  # rutina del tipo 12
+0x4480  # rutina del tipo 14
+0x44D7  # estado, de la tabla 0x336C
+0x44DE  # estado, de la tabla 0x336E
+0x44F9  # estado, de la tabla 0x3370
+0x4508  # rutina del tipo 11
+0x451B  # estado, de la tabla 0x3362
+0x457D  # estado, de la tabla 0x3364
+0x4591  # estado, de la tabla 0x335A
+0x45A7  # estado, de la tabla 0x335C
+0x45E7  # estado, de la tabla 0x3366
+0x45F4  # estado, de la tabla 0x335E
+0x461C  # estado, de la tabla 0x3360
+0x46B9  # estado, de la tabla 0x337E
+0x46D9  # estado, de la tabla 0x3380
+0x4778  # estado, de la tabla 0x3382
+0x47DC  # estado, de la tabla 0x3384
+0x47E6  # estado, de la tabla 0x3368
+0x4815  # estado, de la tabla 0x336A
+0x481F  # rutina del tipo 6
+0x4847  # estado, de la tabla 0x337A
+0x487E  # estado, de la tabla 0x337C
+0x4A69  # rutina del tipo 32
+0x4DB7  # rutina del tipo 8
+0x4E15  # rutina del tipo 21
+0x4E1A  # rutina del tipo 29
+0x4E2C  # rutina del tipo 16
+0x4E31  # rutina del tipo 5
+0x4E91  # rutina del tipo 26
+0x4EA0  # rutina del tipo 27
+0x4EAF  # rutina del tipo 30
+0x4EBD  # rutina del tipo 25
+0x4EDF  # rutina del tipo 0
+0x516F  # estado, de la tabla 0x3346
+0x523F  # estado, de la tabla 0x3348
+0x524D  # estado, de la tabla 0x334A
+0x525B  # estado, de la tabla 0x334C
+0x5286  # estado, de la tabla 0x334E
+0x52A6  # estado, de la tabla 0x3350
+0x52B9  # estado, de la tabla 0x3352
+0x52BA  # estado, de la tabla 0x3354
+0x52D7  # estado, de la tabla 0x3356
+0x5326  # estado, de la tabla 0x3358
+0x9661  # orden de la partitura, de la tabla 0x93F6
+0x9671  # orden de la partitura, de la tabla 0x93F8
+0x96BD  # orden de la partitura, de la tabla 0x9400
+0x96C8  # orden de la partitura, de la tabla 0x9402
+0x96DB  # orden de la partitura, de la tabla 0x9404
+0x96EE  # orden de la partitura, de la tabla 0x9406
+0x96FA  # orden de la partitura, de la tabla 0x9410
+0x9710  # orden de la partitura, de la tabla 0x9408
+0x9735  # orden de la partitura, de la tabla 0x940A
+0x976C  # orden de la partitura, de la tabla 0x940C
+0x9779  # orden de la partitura, de la tabla 0x940E
+0x97A7  # orden de la partitura, de la tabla 0x93FC
+0x97C4  # orden de la partitura, de la tabla 0x93FA
+0x97CD  # orden de la partitura, de la tabla 0x93FE
+0x97EA  # orden de la partitura, de la tabla 0x93F4
+0x5349  # rutina de un objeto del nivel
+0x536A  # rutina de un objeto del nivel
+0x539A  # rutina de un objeto del nivel
+0x4211  # estado, de la tabla 0x3430
+0x4229  # estado, de la tabla 0x3432
+0x4237  # estado, de la tabla 0x3434
+0x416B  # estado, de la tabla 0x3436
+0x4100  # estado, de la tabla 0x3438
+0x412A  # estado, de la tabla 0x343A
+0x4140  # estado, de la tabla 0x343C
+0x4B44  # estado, de la tabla 0x343E
+0x4C25  # estado, de la tabla 0x3440
+0x4C48  # estado, de la tabla 0x3442
+0x4C75  # estado, de la tabla 0x3444
+0x4CA1  # estado, de la tabla 0x3446
+0xA26A  # la herramienta de los programadores: nadie la llama

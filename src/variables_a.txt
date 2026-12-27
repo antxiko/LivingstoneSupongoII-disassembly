@@ -1,0 +1,200 @@
+3d5f Y donde empieza el heroe
+3d61 X donde empieza el heroe
+4091 el record
+4093 alto del heroe, para ir encima
+79a8 X de la derecha del puente
+7e24 por donde va la demostracion
+7e26 hacia donde no corre la ventana
+7e27 columna donde se quiere al heroe
+7e28 columna donde se quiere al heroe, yendo a la izquierda
+7e29 fila donde se quiere al heroe
+7e2a fila donde se quiere al heroe, yendo hacia arriba
+7e2b X de la ventana, en losetas
+7e2d Y de la ventana, en losetas
+7e2f a quien sigue la ventana
+7e31 el mapa de losetas de la ventana
+7e33 el final del mapa de losetas
+7e35 columna donde empieza el nivel
+7e37 fila donde empieza el nivel
+7e39 ancho del nivel, en losetas
+7e3b alto del nivel, en losetas
+7e3d pantallas a lo ancho
+7e41 la tabla de pantallas
+7e43 los dibujos de las losetas
+7e45 los colores de las losetas
+7e47 las zonas de color
+7e49 los suelos de cada pantalla
+7e4b los objetos de cada pantalla
+7e4d lo que tapa, en cada pantalla
+7e4f la lista de cosas de la zona
+7e51 la lista viva de la zona
+7e55 ancho del cuadro, en losetas
+7e56 alto del cuadro, en losetas
+7e57 columna de la esquina
+7e58 fila de la esquina
+7e59 ancho de la ventana, en medias losetas
+7e5b alto de la ventana, en puntos
+8743 el pintor que toca
+8744 el pintor, byte alto
+8ac5 la figura que se pinta
+8b45 donde va el cuadro en la VRAM
+8b47 donde se monta el cuadro
+8b49 donde van los colores en la VRAM
+8b4b la loseta vacia, linea 0
+8be9 el color del heroe
+8c0b H.TIMI, la direccion
+8d3e el mapa de losetas de la ventana
+9099 los dibujos que se copian
+909b los colores que se copian
+9b45 H.TIMI: el gancho de la interrupcion
+9b4b las teclas de ahora
+9b4c las teclas de antes
+9b51 se deja a medias la vuelta por las fichas
+9b52 la semilla del azar
+9b53 la semilla del azar, byte alto
+9b57 su X, antes de moverse
+9b59 su Y, antes de moverse
+9b5b alto del que se mira
+9b5c ancho del que se mira
+9b5d que se busca: obstaculos o cuerdas
+9b5e el suelo o la cuerda con que ha topado
+9b60 la pared con que ha topado
+9b62 cuadros desde que se espero
+9b63 cuadros que han pasado
+9b64 el numero, en cinco cifras
+9b6a el resto de la X, en medias losetas
+9b6b la figura va corrida media loseta
+9b6c el color de la figura
+9b6d encima o con mascara
+9b81 X de la ventana, en losetas
+9b83 Y de la ventana, en losetas
+9b85 columna del trozo que se monta
+9b87 fila del trozo que se monta
+9b89 losetas que ha corrido a lo ancho
+9b8a losetas que ha corrido a lo alto
+9b8b columna de la pieza o la figura
+9b8c fila de la pieza o la figura
+9b8d alto de la pieza o la figura
+9b8e ancho de la pieza o la figura
+9b8f columnas que se ven
+9b90 filas que se ven
+9b91 la figura va del reves
+9b92 hay que montar la ventana entera
+9b93 la figura va sin mascara
+9b94 columnas que se quedan fuera por la izquierda
+9b95 filas que se quedan fuera por arriba
+9b96 ancho del trozo
+9b97 alto del trozo
+9b98 donde sigue la lista de piezas
+9b9a la pieza
+9b9c pantalla del nivel, o ancho de la pieza
+9b9e lo que se salta en el mapa
+9ba0 alto de la pieza
+9ba1 ancho de la pieza
+9ba4 la pila, mientras
+9ba6 donde se monta el mapa de losetas
+9ba8 cuantas pantallas caen a lo ancho
+9baa fila dentro de la primera pantalla
+9bab columna dentro de la primera pantalla
+9bac alto del trozo en la primera pantalla
+9bad ancho del trozo en la primera pantalla
+9bb0 columna del trozo en la segunda pantalla
+9bb1 columna del mapa en la segunda pantalla
+9bb2 columna dentro de la segunda pantalla
+9bb3 la primera pantalla que cae
+9bb4 ancho en la segunda pantalla
+9bb5 columna de la primera pantalla
+9bb6 la pantalla de abajo
+9bb8 la pantalla que se monta
+9bb9 lo que lleva montado a lo ancho
+9bba filas de la primera pantalla
+9bbb fila del mapa en la pantalla de abajo
+9bbc filas que faltan
+9bbd filas de la pantalla de abajo
+9bbf columnas que faltan
+9bc0 alto del trozo, otra vez
+9bc1 lo que lleva montado a lo alto
+9bc2 columna del trozo
+9bc3 fila del trozo
+9bc4 ancho del trozo que falta
+9bc5 alto del trozo que falta
+9bc6 fila de la pantalla
+9bc7 columna de la pantalla
+9bc8 el canal A de la musica
+9bc9 el canal A, desde el segundo byte
+9be2 el canal B de la musica
+9bfc el canal C de la musica
+9c16 periodo del ruido, si ha cambiado
+9c17 la mezcla del PSG
+9c18 que canal se esta llevando
+9c19 la pila del canal A
+9c2d la pila del canal B
+9c41 la pila del canal C
+9c55 la ficha de prueba
+9c5d velocidad en X de la prueba
+9c5e velocidad en Y de la prueba
+9c61 Y de la prueba
+9c63 X de la prueba
+9c69 la ficha del heroe
+9c6a las marcas de lado del heroe
+9c6c el estado del heroe
+9c73 la postura del heroe
+9c74 el tipo de la ficha del heroe
+9c75 la Y del heroe
+9c77 la X del heroe
+9c7a el arma del heroe
+9c7d la ficha del bumeran
+9c91 la ficha de la granada
+9c9a velocidad en Y de la granada
+9c9c el tipo de la granada: 5 si ya explota
+9ca5 la ficha de la punta del latigo
+9ca8 el estado del latigo
+9caf postura del latigo
+9cb1 la Y del latigo
+9cb9 las fichas de los que nacen
+9d81 el final de las fichas
+9d82 cuantos hay en la lista de pintar
+9d83 la lista de pintar, por la Y de los pies
+9ebe los colores del cuadro
+a13e las vidas no se gastan
+a13f cuenta atras que nadie mira
+a140 cuenta que nadie mira
+a141 el arma que se pide con el teclado
+a142 las armas que le han quitado
+a143 la carrerilla
+a144 la fuerza del disparo
+a145 X donde vuelve el heroe
+a147 Y donde vuelve el heroe
+a149 X de la ventana al volver
+a14b Y de la ventana al volver
+a14d hacia donde no corria la ventana, al volver
+a14e los puntos
+a150 las vidas
+a151 la zona donde vuelve el heroe
+a152 el recorrido del aguila en esta zona
+a154 por donde va el aguila
+a156 la puerta de esta zona
+a158 los puntos de este golpe
+a159 a que armas no hace caso
+a15a cuadros de respiro
+a15b cuadros que lleva cayendo
+a15c una vuelta si y otra no
+a15d el arma marcada en el marcador
+a15e las armas ya pintadas en el marcador
+a15f cuadros que lleva el final
+a160 espiritus que han salido
+a161 lo que ocupa cada uno de la lista
+a163 la tabla que se esta mirando
+a165 la zona del nivel
+a166 si se juega; a cero, la demostracion
+a167 cuadros que quedan con estas teclas
+a168 las teclas de la demostracion
+a169 el arma de la demostracion
+a3d5 el visor: la postura del heroe
+a3d6 el visor: la Y del heroe
+a3d8 el visor: hacia donde miraba
+a3d9 el visor: la X del heroe
+f3e0 RG1SAV: el registro 1 del VDP
+fcc0 EXPTBL: la ranura de la BIOS
+fd9f H.TIMI: el gancho de la interrupcion
+fda0 H.TIMI, la direccion
