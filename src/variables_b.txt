@@ -64,54 +64,54 @@
 9b99 fila del trozo que se monta
 9b9b losetas que ha corrido a lo ancho
 9b9c losetas que ha corrido a lo alto
-9b9d columna de la pieza o la figura
-9b9e fila de la pieza o la figura
-9b9f alto de la pieza o la figura
-9ba0 ancho de la pieza o la figura
+9b9d alto de la pieza o la figura
+9b9e ancho de la pieza o la figura
+9b9f columna donde empieza lo que se ve
+9ba0 fila donde empieza lo que se ve
 9ba1 columnas que se ven
 9ba2 filas que se ven
 9ba3 la figura va del reves
 9ba4 hay que montar la ventana entera
 9ba5 la figura va sin mascara
-9ba6 columnas que se quedan fuera por la izquierda
-9ba7 filas que se quedan fuera por arriba
-9ba8 ancho del trozo
-9ba9 alto del trozo
+9ba6 X de la figura, o columna del mapa donde se monta
+9ba7 columna de la pieza en su pantalla
+9ba8 Y de la figura, o fila del mapa donde se monta
+9ba9 fila de la pieza en su pantalla
 9baa donde sigue la lista de piezas
 9bac la pieza
-9bae pantalla del nivel, o ancho de la pieza
-9bb0 lo que se salta en el mapa
-9bb2 alto de la pieza
-9bb3 ancho de la pieza
+9bae la primera fila de la pieza, desde la columna que toca
+9bb0 la fila de la pieza por la que se empieza
+9bb2 fila de la pieza que toca, si se repite
+9bb3 columna de la pieza que toca, si se repite
 9bb6 la pila, mientras
 9bb8 donde se monta el mapa de losetas
-9bba cuantas pantallas caen a lo ancho
-9bbc fila dentro de la primera pantalla
-9bbd columna dentro de la primera pantalla
-9bbe alto del trozo en la primera pantalla
-9bbf ancho del trozo en la primera pantalla
-9bc2 columna del trozo en la segunda pantalla
-9bc3 columna del mapa en la segunda pantalla
-9bc4 columna dentro de la segunda pantalla
-9bc5 la primera pantalla que cae
-9bc6 ancho en la segunda pantalla
-9bc7 columna de la primera pantalla
-9bc8 la pantalla de abajo
-9bca la pantalla que se monta
-9bcb lo que lleva montado a lo ancho
-9bcc filas de la primera pantalla
-9bcd fila del mapa en la pantalla de abajo
-9bce filas que faltan
-9bcf filas de la pantalla de abajo
-9bd1 columnas que faltan
-9bd2 alto del trozo, otra vez
-9bd3 lo que lleva montado a lo alto
-9bd4 columna del trozo
-9bd5 fila del trozo
-9bd6 ancho del trozo que falta
-9bd7 alto del trozo que falta
-9bd8 fila de la pantalla
-9bd9 columna de la pantalla
+9bba donde esta la pantalla de arriba a la izquierda
+9bbc primera columna de la pantalla de arriba a la izquierda
+9bbd primera fila de la pantalla de arriba a la izquierda
+9bbe hasta que columna de la pantalla de arriba a la izquierda
+9bbf hasta que fila de la pantalla de arriba a la izquierda
+9bc2 donde esta la pantalla de arriba a la derecha
+9bc3 donde esta la pantalla de arriba a la derecha, byte alto
+9bc4 primera columna de la pantalla de arriba a la derecha
+9bc5 primera fila de la pantalla de arriba a la derecha
+9bc6 hasta que columna de la pantalla de arriba a la derecha
+9bc7 hasta que fila de la pantalla de arriba a la derecha
+9bc8 columna del mapa donde cae la pantalla de arriba a la derecha
+9bca donde esta la pantalla de abajo a la izquierda
+9bcb donde esta la pantalla de abajo a la izquierda, byte alto
+9bcc primera columna de la pantalla de abajo a la izquierda
+9bcd primera fila de la pantalla de abajo a la izquierda
+9bce hasta que columna de la pantalla de abajo a la izquierda
+9bcf hasta que fila de la pantalla de abajo a la izquierda
+9bd1 fila del mapa donde cae la pantalla de abajo a la izquierda
+9bd2 donde esta la pantalla de abajo a la derecha
+9bd3 donde esta la pantalla de abajo a la derecha, byte alto
+9bd4 primera columna de la pantalla de abajo a la derecha
+9bd5 primera fila de la pantalla de abajo a la derecha
+9bd6 hasta que columna de la pantalla de abajo a la derecha
+9bd7 hasta que fila de la pantalla de abajo a la derecha
+9bd8 columna del mapa donde cae la pantalla de abajo a la derecha
+9bd9 fila del mapa donde cae la pantalla de abajo a la derecha
 9bda el canal A de la musica
 9bdb el canal A, desde el segundo byte
 9bf4 el canal B de la musica

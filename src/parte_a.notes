@@ -1131,7 +1131,7 @@ C 0x36c8 guarda donde se monta el mapa de losetas
 C 0x36cb deja a cero ese trozo
 C 0x36ce que cuatro pantallas del nivel caen en el trozo
 C 0x36d1 4 vueltas
-C 0x36d3 cuantas pantallas caen a lo ancho
+C 0x36d3 donde esta la pantalla de arriba a la izquierda
 C 0x36d7 guarda BC mientras llama a pon_piezas
 C 0x36d8 guarda IX mientras llama a pon_piezas
 C 0x36da que pantalla
@@ -1140,9 +1140,9 @@ C 0x36e0 que pantalla, byte alto: es cero?
 C 0x36e1 si: adelante, a 0x3708
 C 0x36e3 que pantalla, byte alto, a H
 C 0x36e4 columnas ya montadas
-C 0x36e7 guarda columnas que se quedan fuera por la izquierda
+C 0x36e7 guarda X de la figura, o columna del mapa donde se monta
 C 0x36ea filas ya montadas
-C 0x36ed guarda ancho del trozo
+C 0x36ed guarda Y de la figura, o fila del mapa donde se monta
 C 0x36f0 lee el byte que toca
 C 0x36f1 HL al byte siguiente, que es el que toca
 C 0x36f4 lee el byte que toca
@@ -1175,15 +1175,15 @@ C 0x372d Y de la ventana, en losetas + fila del trozo que se monta
 C 0x372e Y de la ventana, en losetas, byte bajo, a A
 C 0x372f Y de la ventana, en losetas, byte bajo: solo los bits de 0x1F
 C 0x3731 Y de la ventana, en losetas, byte bajo, a E
-C 0x3732 guarda columna dentro de la primera pantalla
-C 0x3735 guarda la primera pantalla que cae
+C 0x3732 guarda primera fila de la pantalla de arriba a la izquierda
+C 0x3735 guarda primera fila de la pantalla de arriba a la derecha
 C 0x3738 Y de la ventana, en losetas, byte bajo + C
-C 0x3739 guarda ancho del trozo en la primera pantalla
-C 0x373c guarda columna de la primera pantalla
+C 0x3739 guarda hasta que fila de la pantalla de arriba a la izquierda
+C 0x373c guarda hasta que fila de la pantalla de arriba a la derecha
 C 0x373f 0x20 menos Y de la ventana, en losetas, byte bajo
 C 0x3741 0x20 menos Y de la ventana - Y de la ventana, en losetas, byte bajo
-C 0x3742 guarda columnas que faltan
-C 0x3745 guarda columna de la pantalla
+C 0x3742 guarda fila del mapa donde cae la pantalla de abajo a la izquierda
+C 0x3745 guarda fila del mapa donde cae la pantalla de abajo a la derecha
 C 0x3748 A, HL entre 32
 C 0x374b pantallas a lo ancho
 C 0x374e HL pasa a DE: pantallas a lo ancho
@@ -1195,63 +1195,63 @@ C 0x375a X de la ventana, en losetas + columna del trozo que se monta
 C 0x375b X de la ventana, en losetas, byte bajo, a A
 C 0x375c X de la ventana, en losetas, byte bajo: solo los bits de 0x1F
 C 0x375e X de la ventana, en losetas, byte bajo, a E
-C 0x375f guarda fila dentro de la primera pantalla
-C 0x3762 guarda filas de la primera pantalla
+C 0x375f guarda primera columna de la pantalla de arriba a la izquierda
+C 0x3762 guarda primera columna de la pantalla de abajo a la izquierda
 C 0x3765 X de la ventana, en losetas, byte bajo + B
-C 0x3766 guarda alto del trozo en la primera pantalla
-C 0x3769 guarda filas que faltan
+C 0x3766 guarda hasta que columna de la pantalla de arriba a la izquierda
+C 0x3769 guarda hasta que columna de la pantalla de abajo a la izquierda
 C 0x376c 0x20 menos X de la ventana, en losetas, byte bajo
 C 0x376e 0x20 menos X de la ventana - X de la ventana, en losetas, byte bajo
-C 0x376f guarda la pantalla de abajo
-C 0x3772 guarda fila de la pantalla
+C 0x376f guarda columna del mapa donde cae la pantalla de arriba a la derecha
+C 0x3772 guarda columna del mapa donde cae la pantalla de abajo a la derecha
 C 0x3775 A, HL entre 32
 C 0x3778 DE, con lo que habia en HL
 C 0x3779 HL + DE
 C 0x377a x 2: A, HL entre 32
 C 0x377b la tabla de pantallas
 C 0x377f HL + la tabla de pantallas
-C 0x3780 guarda cuantas pantallas caen a lo ancho
+C 0x3780 guarda donde esta la pantalla de arriba a la izquierda
 C 0x3783 las de la derecha
-C 0x3786 ancho del trozo en la primera pantalla
-C 0x3789 ancho del trozo en la primera pantalla - 0x21
-C 0x378b si: adelante, a 0x37A8: lo que lleva montado a lo alto
-C 0x378d ancho del trozo en la primera pantalla + 1
-C 0x378e guarda filas de la pantalla de abajo
-C 0x3791 guarda alto del trozo que falta
-C 0x3794 A a cero, para fila del mapa en la pantalla de abajo
-C 0x3795 guarda fila del mapa en la pantalla de abajo
-C 0x3798 guarda fila del trozo
-C 0x379b cuantas pantallas caen a lo ancho
+C 0x3786 hasta que fila de la pantalla de arriba a la izquierda
+C 0x3789 hasta que fila de la pantalla de arriba a la - 0x21
+C 0x378b si: adelante, a 0x37A8: donde esta la pantalla de abajo a la derecha
+C 0x378d hasta que fila de la pantalla de arriba a la + 1
+C 0x378e guarda hasta que fila de la pantalla de abajo a la izquierda
+C 0x3791 guarda hasta que fila de la pantalla de abajo a la derecha
+C 0x3794 A a cero, para primera fila de la pantalla de abajo
+C 0x3795 guarda primera fila de la pantalla de abajo a la izquierda
+C 0x3798 guarda primera fila de la pantalla de abajo a la derecha
+C 0x379b donde esta la pantalla de arriba a la izquierda
 C 0x379f pantallas a lo ancho
 C 0x37a2 x 2: pantallas a lo ancho
-C 0x37a3 pantallas a lo ancho + cuantas pantallas caen a lo ancho
-C 0x37a4 guarda la pantalla que se monta
+C 0x37a3 pantallas a lo ancho + donde esta la pantalla de arriba a la
+C 0x37a4 guarda donde esta la pantalla de abajo a la izquierda
 C 0x37a7 fin de que_pantallas
-C 0x37a8 A a cero, para lo que lleva montado a lo alto
-C 0x37a9 guarda lo que lleva montado a lo alto
-C 0x37ac guarda lo que lleva montado a lo ancho
+C 0x37a8 A a cero, para donde esta la pantalla de abajo a la derecha
+C 0x37a9 guarda donde esta la pantalla de abajo a la derecha, byte alto
+C 0x37ac guarda donde esta la pantalla de abajo a la izquierda, byte alto
 C 0x37af fin de que_pantallas
-C 0x37b0 alto del trozo en la primera pantalla
-C 0x37b3 alto del trozo en la primera pantalla - 0x21
-C 0x37b5 si: adelante, a 0x37D8: columna del mapa en la segunda pantalla
-C 0x37b7 alto del trozo en la primera pantalla + 1
-C 0x37b8 guarda ancho en la segunda pantalla
-C 0x37bb guarda ancho del trozo que falta
-C 0x37be A a cero, para columna dentro de la segunda pantalla
-C 0x37bf guarda columna dentro de la segunda pantalla
-C 0x37c2 guarda columna del trozo
-C 0x37c5 cuantas pantallas caen a lo ancho
-C 0x37c9 DE al byte siguiente de cuantas pantallas caen a lo ancho
-C 0x37ca DE al byte siguiente de cuantas pantallas caen a lo ancho
-C 0x37cb guarda columna del trozo en la segunda pantalla
+C 0x37b0 hasta que columna de la pantalla de arriba a la izquierda
+C 0x37b3 hasta que columna de la pantalla de arriba a la - 0x21
+C 0x37b5 si: adelante, a 0x37D8: donde esta la pantalla de arriba
+C 0x37b7 hasta que columna de la pantalla de arriba a la + 1
+C 0x37b8 guarda hasta que columna de la pantalla de arriba a la derecha
+C 0x37bb guarda hasta que columna de la pantalla de abajo a la derecha
+C 0x37be A a cero, para primera columna de la pantalla de arriba
+C 0x37bf guarda primera columna de la pantalla de arriba a la derecha
+C 0x37c2 guarda primera columna de la pantalla de abajo a la derecha
+C 0x37c5 donde esta la pantalla de arriba a la izquierda
+C 0x37c9 DE al byte siguiente de donde esta la pantalla de arriba
+C 0x37ca DE al byte siguiente de donde esta la pantalla de arriba
+C 0x37cb guarda donde esta la pantalla de arriba a la derecha
 C 0x37cf pantallas a lo ancho
 C 0x37d2 x 2: pantallas a lo ancho
-C 0x37d3 pantallas a lo ancho + cuantas pantallas caen a lo ancho
-C 0x37d4 guarda alto del trozo, otra vez
+C 0x37d3 pantallas a lo ancho + donde esta la pantalla de arriba a la
+C 0x37d4 guarda donde esta la pantalla de abajo a la derecha
 C 0x37d7 fin de pantallas_de_al_lado
-C 0x37d8 A a cero, para columna del mapa en la segunda pantalla
-C 0x37d9 guarda columna del mapa en la segunda pantalla
-C 0x37dc guarda lo que lleva montado a lo alto
+C 0x37d8 A a cero, para donde esta la pantalla de arriba a la derecha
+C 0x37d9 guarda donde esta la pantalla de arriba a la derecha, byte alto
+C 0x37dc guarda donde esta la pantalla de abajo a la derecha, byte alto
 C 0x37df fin de pantallas_de_al_lado
 C 0x37e0 HL pasa a IX
 C 0x37e1 y ya esta en IX
@@ -1261,8 +1261,8 @@ C 0x37e5 guarda DE mientras llama a lee_pieza y corta_a_lo_ancho
 C 0x37e6 sitio, tamano y dibujo de una pieza
 C 0x37e9 bit 7 de H?
 C 0x37eb si: adelante, a 0x3800: donde sigue la lista de piezas
-C 0x37ed guarda pantalla del nivel, o ancho de la pieza
-C 0x37f0 guarda lo que se salta en el mapa
+C 0x37ed guarda la primera fila de la pieza, desde la columna que toca
+C 0x37f0 guarda la fila de la pieza por la que se empieza
 C 0x37f3 cuanto se ve a lo ancho
 C 0x37f6 cuanto se ve a lo alto
 C 0x37f9 guarda IX mientras llama a pon_pieza
@@ -1285,9 +1285,9 @@ C 0x381c fila de la pieza
 C 0x381f quita el bit 6 de fila de la pieza
 C 0x3821 los desplazamientos, con su signo
 C 0x3824 que pieza, o el ancho que llena
-C 0x3827 guarda fila de la pieza o la figura
+C 0x3827 guarda ancho de la pieza o la figura
 C 0x382a que pieza, byte alto, o el alto que llena
-C 0x382d guarda columna de la pieza o la figura
+C 0x382d guarda alto de la pieza o la figura
 C 0x3833 guarda donde sigue la lista de piezas
 C 0x3836 que pieza, si se repite
 C 0x3839 que pieza, byte alto
@@ -1302,48 +1302,48 @@ C 0x384e guarda donde sigue la lista de piezas
 C 0x3851 que pieza, o el ancho que llena
 C 0x3854 que pieza, byte alto, o el alto que llena
 C 0x3857 guarda la pieza
-C 0x385a lee el byte que toca: fila de la pieza o la figura
-C 0x385b guarda fila de la pieza o la figura
+C 0x385a lee el byte que toca: ancho de la pieza o la figura
+C 0x385b guarda ancho de la pieza o la figura
 C 0x385e HL al byte siguiente, que es el que toca
-C 0x385f lee el byte que toca: columna de la pieza o la figura
-C 0x3860 guarda columna de la pieza o la figura
+C 0x385f lee el byte que toca: alto de la pieza o la figura
+C 0x3860 guarda alto de la pieza o la figura
 C 0x3863 HL al byte siguiente, para la proxima
 C 0x3864 fin de fila_de_la_pieza
 C 0x3866 bit 7 de A?
-C 0x3868 no: adelante, a 0x386E: filas que se quedan fuera por arriba
+C 0x3868 no: adelante, a 0x386E: columna de la pieza en su pantalla
 C 0x386a A: solo los bits de 0x7F
 C 0x386c A, con el signo cambiado
-C 0x386e guarda filas que se quedan fuera por arriba
+C 0x386e guarda columna de la pieza en su pantalla
 C 0x3872 bit 7 de A?
-C 0x3874 no: adelante, a 0x387A: alto del trozo
+C 0x3874 no: adelante, a 0x387A: fila de la pieza en su pantalla
 C 0x3876 A: solo los bits de 0x7F
 C 0x3878 A, con el signo cambiado
-C 0x387a guarda alto del trozo
+C 0x387a guarda fila de la pieza en su pantalla
 C 0x387d fin de quita_signo
 C 0x387e la pieza
-C 0x3885 guarda alto de la pieza
-C 0x3888 alto del trozo
-C 0x388b alto del trozo - B
+C 0x3885 guarda fila de la pieza que toca, si se repite
+C 0x3888 fila de la pieza en su pantalla
+C 0x388b fila de la pieza en su pantalla - B
 C 0x388c si el trozo empieza antes que la pieza: no hay que saltarse filas
 C 0x388f A, con el signo cambiado
 C 0x3891 por que fila de la pieza se empieza
 C 0x3896 ancho de la pieza
 C 0x3899 HL = A x DE
-C 0x389c guarda HL: hace falta para otra cosa (lo que se salta en el mapa)
-C 0x389d lo que se salta en el mapa
-C 0x38a1 el producto + lo que se salta en el mapa
-C 0x38a2 guarda lo que se salta en el mapa
-C 0x38a5 HL otra vez: filas que se quedan fuera por arriba
-C 0x38a6 filas que se quedan fuera por arriba
-C 0x38a9 filas que se quedan fuera por arriba - C
+C 0x389c guarda HL: hace falta para otra cosa (la fila de la pieza)
+C 0x389d la fila de la pieza por la que se empieza
+C 0x38a1 el producto + la fila de la pieza por la que se
+C 0x38a2 guarda la fila de la pieza por la que se empieza
+C 0x38a5 HL otra vez: columna de la pieza en su pantalla
+C 0x38a6 columna de la pieza en su pantalla
+C 0x38a9 columna de la pieza en su pantalla - C
 C 0x38aa si empieza antes, no hay que saltarse columnas
 C 0x38ad A, con el signo cambiado
 C 0x38af por que columna de la pieza se empieza
 C 0x38b2 D a cero: solo cuenta E
-C 0x38b4 guarda HL: hace falta para otra cosa (pantalla del nivel, o ancho de la pieza)
-C 0x38b5 pantalla del nivel, o ancho de la pieza
-C 0x38b8 pantalla del nivel, o ancho de la pieza + DE
-C 0x38b9 guarda pantalla del nivel, o ancho de la pieza
+C 0x38b4 guarda HL: hace falta para otra cosa (la primera fila de la pieza)
+C 0x38b5 la primera fila de la pieza, desde la columna que toca
+C 0x38b8 la primera fila de la pieza + DE
+C 0x38b9 guarda la primera fila de la pieza, desde la columna que toca
 C 0x38bc HL otra vez: la pieza
 C 0x38bd HL + DE
 C 0x38be la pieza
@@ -1351,13 +1351,13 @@ C 0x38c2 DE al byte siguiente de la pieza
 C 0x38c3 DE al byte siguiente de la pieza
 C 0x38c4 HL + la pieza
 C 0x38c5 guarda HL mientras llama a multiplica
-C 0x38c9 ancho de la pieza o la figura
-C 0x38cc ancho de la pieza o la figura: es cero?
-C 0x38cd si: adelante, a 0x38D6: alto de la pieza o la figura
-C 0x38d0 ancho de la pieza o la figura, a E
+C 0x38c9 fila donde empieza lo que se ve
+C 0x38cc fila donde empieza lo que se ve: es cero?
+C 0x38cd si: adelante, a 0x38D6: columna donde empieza lo que se ve
+C 0x38d0 fila donde empieza lo que se ve, a E
 C 0x38d1 por cuanto: 0x20
 C 0x38d3 HL = A x DE
-C 0x38d6 alto de la pieza o la figura
+C 0x38d6 columna donde empieza lo que se ve
 C 0x38da D a cero: solo cuenta E
 C 0x38dc el producto + DE
 C 0x38dd HL pasa a DE, y al reves
@@ -1369,22 +1369,22 @@ C 0x38e8 columnas que se ven, a B
 C 0x38e9 filas que se ven
 C 0x38ec filas que se ven, a C
 C 0x38ed la pieza
-C 0x38f1 adelante, a 0x3944: ancho de la pieza
+C 0x38f1 adelante, a 0x3944: columna de la pieza que toca, si se repite
 C 0x38f4 mira el bit 6: fila de la pieza
 C 0x38f8 si: adelante, a 0x3909
 C 0x38fa alto de la pieza
-C 0x38fd si: adelante, a 0x3906: alto de la pieza
+C 0x38fd si: adelante, a 0x3906: fila de la pieza que toca, si se repite
 C 0x3900 alto de la pieza
 C 0x3903 A entre el lado de la pieza
-C 0x3906 guarda alto de la pieza
+C 0x3906 guarda fila de la pieza que toca, si se repite
 C 0x390a fin de empieza_en_fila
 C 0x390b mira el bit 6: columna de la pieza
 C 0x390f si: adelante, a 0x3920
 C 0x3911 ancho de la pieza
-C 0x3914 si: adelante, a 0x391D: ancho de la pieza
+C 0x3914 si: adelante, a 0x391D: columna de la pieza que toca, si se repite
 C 0x3917 ancho de la pieza
 C 0x391a A entre el lado de la pieza
-C 0x391d guarda ancho de la pieza
+C 0x391d guarda columna de la pieza que toca, si se repite
 C 0x3921 fin de empieza_en_columna
 C 0x3922 5?
 C 0x3924 no: adelante, a 0x393D
@@ -1404,89 +1404,89 @@ C 0x3943 fin de resto
 C 0x3944 0x20 menos columnas que se ven
 C 0x3946 0x20 menos columnas que se ven - columnas que se ven
 C 0x3947 0x20 menos columnas que se ven - columnas que se, a E
-C 0x394a ancho de la pieza
+C 0x394a columna de la pieza que toca, si se repite
 C 0x394d guarda BC: el bucle lo gasta
 C 0x394e guarda HL: el bucle lo gasta
 C 0x394f guarda A y banderas: el bucle lo gasta
 C 0x3950 lee el byte que toca
 C 0x3951 A es cero?
-C 0x3952 si: adelante, a 0x3957: ancho de la pieza
+C 0x3952 si: adelante, a 0x3957: columna de la pieza que toca, si se repite
 C 0x3954 guarda ancho de la pieza
 C 0x3957 HL al byte siguiente, para la proxima
 C 0x3958 IY al byte siguiente: ancho de la pieza
-C 0x395a ancho de la pieza
-C 0x395d ancho de la pieza + 1
+C 0x395a columna de la pieza que toca, si se repite
+C 0x395d columna de la pieza que toca, si se repite + 1
 C 0x395e ancho de la pieza
-C 0x3961 no: adelante, a 0x3967: ancho de la pieza
-C 0x3963 lo que se salta en el mapa
-C 0x3966 A a cero, para ancho de la pieza
-C 0x3967 guarda ancho de la pieza
+C 0x3961 no: adelante, a 0x3967: columna de la pieza que toca, si se repite
+C 0x3963 la fila de la pieza por la que se empieza
+C 0x3966 A a cero, para columna de la pieza que toca, si se repite
+C 0x3967 guarda columna de la pieza que toca, si se repite
 C 0x396a repite desde 0x3950, B vueltas: ancho de la pieza
-C 0x396c A y banderas otra vez: ancho de la pieza
-C 0x396d guarda ancho de la pieza
+C 0x396c A y banderas otra vez: columna de la pieza que toca, si se repite
+C 0x396d guarda columna de la pieza que toca, si se repite
 C 0x3970 IY + DE
-C 0x3972 alto de la pieza
-C 0x3975 alto de la pieza + 1
+C 0x3972 fila de la pieza que toca, si se repite
+C 0x3975 fila de la pieza que toca, si se repite + 1
 C 0x3976 alto de la pieza
-C 0x3979 no: adelante, a 0x3990: alto de la pieza
-C 0x397b A a cero, para alto de la pieza
-C 0x397c guarda alto de la pieza
+C 0x3979 no: adelante, a 0x3990: fila de la pieza que toca, si se repite
+C 0x397b A a cero, para fila de la pieza que toca, si se repite
+C 0x397c guarda fila de la pieza que toca, si se repite
 C 0x397f HL otra vez: la pieza
 C 0x3980 la pieza
 C 0x3983 HL al byte siguiente de la pieza
 C 0x3984 HL al byte siguiente de la pieza
-C 0x3985 guarda lo que se salta en el mapa
-C 0x3988 pantalla del nivel, o ancho de la pieza
+C 0x3985 guarda la fila de la pieza por la que se empieza
+C 0x3988 la primera fila de la pieza, desde la columna que toca
 C 0x398b BC otra vez, como en 0x394D
-C 0x398d no: atras, a 0x394A: ancho de la pieza
+C 0x398d no: atras, a 0x394A: columna de la pieza que toca, si se repite
 C 0x398f fin de resto
-C 0x3990 guarda alto de la pieza
+C 0x3990 guarda fila de la pieza que toca, si se repite
 C 0x3993 ancho de la pieza
-C 0x3996 lo que se salta en el mapa
-C 0x3999 lo que se salta en el mapa + BC
-C 0x399a guarda lo que se salta en el mapa
+C 0x3996 la fila de la pieza por la que se empieza
+C 0x3999 la fila de la pieza por la que se + BC
+C 0x399a guarda la fila de la pieza por la que se empieza
 C 0x399d saca HL, que se guardo antes de llegar aqui
 C 0x399e HL + BC
 C 0x399f saca BC, que se guardo antes de llegar aqui
-C 0x39a1 no: atras, a 0x394A: ancho de la pieza
+C 0x39a1 no: atras, a 0x394A: columna de la pieza que toca, si se repite
 C 0x39a3 fin de resto
-C 0x39a4 columna de la pieza o la figura
-C 0x39a7 filas que se quedan fuera por arriba
-C 0x39aa filas que se quedan fuera por arriba - C
+C 0x39a4 alto de la pieza o la figura
+C 0x39a7 columna de la pieza en su pantalla
+C 0x39aa columna de la pieza en su pantalla - C
 C 0x39ab la pieza empieza dentro del trozo
-C 0x39ae A + columna de la pieza o la figura
+C 0x39ae A + alto de la pieza o la figura, byte alto
 C 0x39af acarreo: corta_a_lo_ancho dice que no
 C 0x39b0 sale de corta_a_lo_ancho si negativo
 C 0x39b1 sale de corta_a_lo_ancho si es cero
 C 0x39b5 adelante, a 0x39BE
-C 0x39b8 filas que se quedan fuera por arriba
-C 0x39bb filas que se quedan fuera por arriba, contra E
+C 0x39b8 columna de la pieza en su pantalla
+C 0x39bb columna de la pieza en su pantalla, contra E
 C 0x39bc el acarreo, del reves: ahora avisa de lo contrario
-C 0x39bd sale de corta_a_lo_ancho si hay acarreo: filas que se quedan fuera por arriba
+C 0x39bd sale de corta_a_lo_ancho si hay acarreo: columna de la pieza en su pantalla
 C 0x39c2 si: adelante, a 0x39C5: columnas que se ven
 C 0x39c5 guarda columnas que se ven
-C 0x39c8 columnas que se quedan fuera por la izquierda
-C 0x39cb columnas que se quedan fuera por la + L
-C 0x39cc guarda alto de la pieza o la figura
+C 0x39c8 X de la figura, o columna del mapa donde se monta
+C 0x39cb X de la figura + L
+C 0x39cc guarda columna donde empieza lo que se ve
 C 0x39cf fin de corta_a_lo_ancho
-C 0x39d0 columna de la pieza o la figura
-C 0x39d3 alto del trozo
-C 0x39d6 alto del trozo - B
+C 0x39d0 alto de la pieza o la figura
+C 0x39d3 fila de la pieza en su pantalla
+C 0x39d6 fila de la pieza en su pantalla - B
 C 0x39d7 la pieza empieza dentro del trozo
-C 0x39da A + columna de la pieza o la figura
+C 0x39da A + alto de la pieza o la figura, byte bajo
 C 0x39db acarreo: corta_a_lo_alto dice que no
 C 0x39dc sale de corta_a_lo_alto si negativo
 C 0x39dd sale de corta_a_lo_alto si es cero
 C 0x39e1 adelante, a 0x39EA
-C 0x39e4 alto del trozo
-C 0x39e7 alto del trozo, contra D
+C 0x39e4 fila de la pieza en su pantalla
+C 0x39e7 fila de la pieza en su pantalla, contra D
 C 0x39e8 el acarreo, del reves: ahora avisa de lo contrario
-C 0x39e9 sale de corta_a_lo_alto si hay acarreo: alto del trozo
+C 0x39e9 sale de corta_a_lo_alto si hay acarreo: fila de la pieza en su pantalla
 C 0x39ee si: adelante, a 0x39F1: filas que se ven
 C 0x39f1 guarda filas que se ven
-C 0x39f4 ancho del trozo
-C 0x39f7 ancho del trozo + H
-C 0x39f8 guarda ancho de la pieza o la figura
+C 0x39f4 Y de la figura, o fila del mapa donde se monta
+C 0x39f7 Y de la figura + H
+C 0x39f8 guarda fila donde empieza lo que se ve
 C 0x39fb fin de corta_a_lo_alto
 C 0x39fd H: entre 2
 C 0x39ff A: a la derecha: el bit 0 sale al acarreo
@@ -4678,13 +4678,13 @@ C 0x8408 la X, de cuatro en cuatro puntos
 C 0x840b X del trozo
 C 0x840e BC, C con su signo
 C 0x8411 HL + el numero con signo
-C 0x8412 guarda columnas que se quedan fuera por la izquierda
+C 0x8412 guarda X de la figura, o columna del mapa donde se monta
 C 0x8415 Y del trozo
 C 0x8418 BC, C con su signo
 C 0x841b Y
 C 0x841e Y, byte alto
 C 0x8421 HL + el numero con signo
-C 0x8422 guarda ancho del trozo
+C 0x8422 guarda Y de la figura, o fila del mapa donde se monta
 C 0x8425 celdas a lo ancho
 C 0x8428 celdas a lo ancho: x 2
 C 0x842a celdas a lo alto
@@ -4776,13 +4776,13 @@ C 0x84d5 B a cero: solo cuenta C - 1
 C 0x84d6 Y
 C 0x84d9 Y, byte alto
 C 0x84dc HL + BC
-C 0x84dd guarda ancho del trozo
+C 0x84dd guarda Y de la figura, o fila del mapa donde se monta
 C 0x84e0 BC otra vez, como en 0x84CD
 C 0x84e3 bit 7 de C?
 C 0x84e5 no: adelante, a 0x84E8: la X, de cuatro en cuatro puntos
 C 0x84e8 la X, de cuatro en cuatro puntos
 C 0x84eb HL + BC
-C 0x84ec guarda columnas que se quedan fuera por la izquierda
+C 0x84ec guarda X de la figura, o columna del mapa donde se monta
 C 0x84ef su dibujo
 C 0x84f2 su dibujo, byte alto
 C 0x84f6 A, comparado, bit a bit, con su dibujo, byte alto
@@ -4816,14 +4816,14 @@ C 0x8530 guarda DE mientras llama a multiplica
 C 0x8534 A a cero, para la figura va corrida media loseta
 C 0x8535 guarda la figura va corrida media loseta
 C 0x8538 filas que se ven
-C 0x853c columna de la pieza o la figura
-C 0x853f columna de la pieza o la figura - filas que se ven, byte bajo
+C 0x853c alto de la pieza o la figura
+C 0x853f alto de la pieza o la figura - filas que se ven, byte bajo
 C 0x8540 si: adelante, a 0x855C: columnas que se ven
-C 0x8542 guarda A en el otro juego: ancho de la pieza o la figura
-C 0x8543 ancho de la pieza o la figura
-C 0x8546 ancho de la pieza o la figura: es cero?
+C 0x8542 guarda A en el otro juego: fila donde empieza lo que se ve
+C 0x8543 fila donde empieza lo que se ve
+C 0x8546 fila donde empieza lo que se ve: es cero?
 C 0x8547 no: adelante, a 0x855C: columnas que se ven
-C 0x8549 fila de la pieza o la figura
+C 0x8549 ancho de la pieza o la figura
 C 0x854f encima o con mascara
 C 0x8552 bit 4 de encima o con mascara?
 C 0x8554 no: adelante, a 0x8558: HL = A x DE
@@ -4831,25 +4831,25 @@ C 0x8556 E: entre 2
 C 0x8558 recupera el A guardado: HL = A x DE
 C 0x8559 HL = A x DE
 C 0x855c columnas que se ven
-C 0x8560 fila de la pieza o la figura
-C 0x8563 fila de la pieza o la figura, a D
-C 0x8564 fila de la pieza o la figura - 1
+C 0x8560 ancho de la pieza o la figura
+C 0x8563 ancho de la pieza o la figura, a D
+C 0x8564 ancho de la pieza o la figura - 1
 C 0x8565 la figura va del reves
 C 0x8569 bit 7 de la figura va del reves, byte bajo?
-C 0x856b no: adelante, a 0x857D: alto de la pieza o la figura
-C 0x856d fila de la pieza o la figura - E
+C 0x856b no: adelante, a 0x857D: columna donde empieza lo que se ve
+C 0x856d ancho de la pieza o la figura - E
 C 0x856e si: adelante, a 0x857A
-C 0x8571 alto de la pieza o la figura
-C 0x8574 alto de la pieza o la figura: es cero?
+C 0x8571 columna donde empieza lo que se ve
+C 0x8574 columna donde empieza lo que se ve: es cero?
 C 0x8575 no: adelante, a 0x857A
-C 0x8577 fila de la pieza o la figura, a A
-C 0x8578 fila de la pieza o la figura - E
+C 0x8577 ancho de la pieza o la figura, a A
+C 0x8578 ancho de la pieza o la figura - E
 C 0x857b adelante, a 0x8587: encima o con mascara
-C 0x857d fila de la pieza o la figura - E
-C 0x857e si: adelante, a 0x8599: columna de la pieza o la figura
-C 0x8581 alto de la pieza o la figura
-C 0x8584 alto de la pieza o la figura: es cero?
-C 0x8585 no: adelante, a 0x8599: columna de la pieza o la figura
+C 0x857d ancho de la pieza o la figura - E
+C 0x857e si: adelante, a 0x8599: alto de la pieza o la figura
+C 0x8581 columna donde empieza lo que se ve
+C 0x8584 columna donde empieza lo que se ve: es cero?
+C 0x8585 no: adelante, a 0x8599: alto de la pieza o la figura
 C 0x8587 encima o con mascara
 C 0x858a bit 4 de encima o con mascara?
 C 0x858c no: adelante, a 0x8596
@@ -4859,26 +4859,26 @@ C 0x8591 A + 0, con el acarreo
 C 0x8593 guarda la figura va corrida media loseta
 C 0x8596 D a cero: solo cuenta E
 C 0x8598 el producto + DE
-C 0x8599 DE otra vez: columna de la pieza o la figura
+C 0x8599 DE otra vez: alto de la pieza o la figura
 C 0x859a BC, con lo que habia en HL
 C 0x859b el producto + BC
-C 0x859c columna de la pieza o la figura
+C 0x859c alto de la pieza o la figura
 C 0x85a0 encima o con mascara
 C 0x85a3 bit 4 de encima o con mascara?
 C 0x85a5 no: que rutina pinta
-C 0x85a8 columna de la pieza o la figura, byte alto: entre 2
+C 0x85a8 alto de la pieza o la figura, byte alto: entre 2
 C 0x85aa que rutina pinta
-C 0x85ad guarda columna de la pieza o la figura
+C 0x85ad guarda alto de la pieza o la figura
 C 0x85b1 guarda HL mientras llama a pinta_parte y dir_vram_ventana
 C 0x85b2 una parte de la figura, recortada
 C 0x85b5 si: adelante, a 0x85CF
 C 0x85b7 quita la marca: no se ve en la ventana
 C 0x85bb parada y sin pintar?
 C 0x85bf si: adelante, a 0x85CF
-C 0x85c1 ancho de la pieza o la figura
-C 0x85c4 ancho de la pieza o la figura, a B
-C 0x85c5 alto de la pieza o la figura
-C 0x85c8 alto de la pieza o la figura, a C
+C 0x85c1 fila donde empieza lo que se ve
+C 0x85c4 fila donde empieza lo que se ve, a B
+C 0x85c5 columna donde empieza lo que se ve
+C 0x85c8 columna donde empieza lo que se ve, a C
 C 0x85c9 suma la esquina de la ventana
 C 0x85cc HL otra vez, como en 0x85B1
 C 0x85cd sin acarreo; Z si A es cero
@@ -4919,25 +4919,25 @@ C 0x8606 que color toca, segun la zona del nivel
 C 0x8609 guarda el color de la figura
 C 0x860c guarda A y banderas: hace falta para otra cosa (columna de la esquina)
 C 0x860d columna de la esquina
-C 0x8610 alto de la pieza o la figura
-C 0x8614 columna de la esquina + alto de la pieza o la figura, byte bajo
-C 0x8615 guarda alto de la pieza o la figura
+C 0x8610 columna donde empieza lo que se ve
+C 0x8614 columna de la esquina + columna donde empieza lo que se ve
+C 0x8615 guarda columna donde empieza lo que se ve
 C 0x8618 fila de la esquina
-C 0x861b ancho de la pieza o la figura
-C 0x861f fila de la esquina + ancho de la pieza o la figura, byte bajo
-C 0x8620 guarda ancho de la pieza o la figura
-C 0x8623 A y banderas otra vez: alto de la pieza o la figura
-C 0x8624 alto de la pieza o la figura
-C 0x8628 entre 2: alto de la pieza o la figura
-C 0x862a guarda A en el otro juego: ancho de la pieza o la figura
+C 0x861b fila donde empieza lo que se ve
+C 0x861f fila de la esquina + fila donde empieza lo que se ve
+C 0x8620 guarda fila donde empieza lo que se ve
+C 0x8623 A y banderas otra vez: columna donde empieza lo que se ve
+C 0x8624 columna donde empieza lo que se ve
+C 0x8628 entre 2: columna donde empieza lo que se ve
+C 0x862a guarda A en el otro juego: fila donde empieza lo que se ve
 C 0x862b H a cero, para multiplicar solo L
 C 0x862d H a cero, para multiplicar solo L, a B
-C 0x862e ancho de la pieza o la figura
-C 0x8631 ancho de la pieza o la figura, a E
-C 0x8632 ancho de la pieza o la figura: solo los bits de 0xF8
-C 0x8634 ancho de la pieza o la figura, a L
-C 0x8635 x 4: ancho de la pieza o la figura
-C 0x8636 x 4: ancho de la pieza o la figura
+C 0x862e fila donde empieza lo que se ve
+C 0x8631 fila donde empieza lo que se ve, a E
+C 0x8632 fila donde empieza lo que se ve: solo los bits de 0xF8
+C 0x8634 fila donde empieza lo que se ve, a L
+C 0x8635 x 4: fila donde empieza lo que se ve
+C 0x8636 x 4: fila donde empieza lo que se ve
 C 0x8637 HL + BC
 C 0x8638 los colores del cuadro
 C 0x863b HL + los colores del cuadro
@@ -4947,17 +4947,17 @@ C 0x8640 columnas que se ven + 0, con el acarreo
 C 0x8642 columnas que se ven: a la derecha: el bit 0 sale al acarreo
 C 0x8643 columnas que se ven + 0, con el acarreo
 C 0x8645 columnas que se ven, a B
-C 0x8646 ancho de la pieza o la figura, a A
-C 0x8647 ancho de la pieza o la figura: solo los bits de 7
+C 0x8646 fila donde empieza lo que se ve, a A
+C 0x8647 fila donde empieza lo que se ve: solo los bits de 7
 C 0x8649 filas que se ven
-C 0x864d ancho de la pieza o la figura + filas que se ven, byte bajo
-C 0x864e ancho de la pieza o la figura + filas que se ven, a C
-C 0x864f ancho de la pieza o la figura + filas que se ven: solo los bits de 7
+C 0x864d fila donde empieza lo que se ve + filas que se ven, byte bajo
+C 0x864e fila donde empieza lo que se + filas que se ven, a C
+C 0x864f fila donde empieza lo que se + filas que se ven: solo los bits de 7
 C 0x8651 si: adelante, a 0x8655
-C 0x8655 ancho de la pieza o la figura + filas que se ven: entre 2
-C 0x8657 ancho de la pieza o la figura + filas que se ven: entre 2
-C 0x8659 ancho de la pieza o la figura + filas que se ven: entre 2
-C 0x865b A + ancho de la pieza o la figura + filas
+C 0x8655 fila donde empieza lo que se + filas que se ven: entre 2
+C 0x8657 fila donde empieza lo que se + filas que se ven: entre 2
+C 0x8659 fila donde empieza lo que se + filas que se ven: entre 2
+C 0x865b A + fila donde empieza lo que se + filas
 C 0x865d el color de la figura
 C 0x8661 el color de la figura, byte bajo, a D
 C 0x8662 queda detras de todo?
@@ -5056,11 +5056,11 @@ C 0x875c no: atras, a 0x8739: columnas que se ven
 C 0x875e fin de pinta_figura
 C 0x88d4 Y
 C 0x88d7 Y, byte alto
-C 0x88da guarda ancho del trozo
+C 0x88da guarda Y de la figura, o fila del mapa donde se monta
 C 0x88dd X
 C 0x88e0 X, byte alto
 C 0x88e3 bit 7 de X, byte alto?
-C 0x88e5 no: adelante, a 0x88EA: columnas que se quedan fuera
+C 0x88e5 no: adelante, a 0x88EA: X de la figura
 C 0x88e7 HL al byte siguiente, para la proxima
 C 0x88e8 HL al byte siguiente, para la proxima
 C 0x88e9 HL al byte siguiente, para la proxima
@@ -5068,7 +5068,7 @@ C 0x88ea X, byte alto: entre 2, con signo
 C 0x88ec X: a la derecha, con el acarreo
 C 0x88ee X, byte alto: entre 2, con signo
 C 0x88f0 X: a la derecha, con el acarreo
-C 0x88f2 guarda columnas que se quedan fuera por la izquierda
+C 0x88f2 guarda X de la figura, o columna del mapa donde se monta
 C 0x88f5 fin de x_en_cuartos
 C 0x88f6 cambia al otro juego de registros: donde van los colores en la VRAM
 C 0x88f7 donde van los colores en la VRAM
@@ -5148,70 +5148,70 @@ C 0x8983 fin de dir_cuadro
 C 0x8984 acarreo si no se ve a lo ancho
 C 0x8987 sale de pinta_parte si se_ve_a_lo_ancho vuelve con C
 C 0x8988 acarreo si no se ve a lo alto
-C 0x898a columnas que se quedan fuera por la izquierda
+C 0x898a X de la figura, o columna del mapa donde se monta
 C 0x898d X de la ventana, en losetas
 C 0x8991 x 2: X de la ventana, en losetas
 C 0x8993 X de la ventana, en losetas, byte alto: a la izquierda, con el acarreo
 C 0x8995 A a cero, y sin acarreo
-C 0x8996 columnas que se quedan fuera por la - X de la ventana, en losetas
+C 0x8996 X de la figura - X de la ventana, en losetas
 C 0x8998 empieza por la izquierda de la ventana
-C 0x899b fila de la pieza o la figura
-C 0x89a0 columnas que se quedan fuera por la + DE
+C 0x899b ancho de la pieza o la figura
+C 0x89a0 X de la figura + DE
 C 0x89a1 el acarreo, del reves: ahora avisa de lo contrario
 C 0x89a2 sale de se_ve_a_lo_ancho si hay acarreo
-C 0x89a3 columnas que se quedan fuera por la izquierda, a A
-C 0x89a4 columnas que se quedan fuera por la izquierda: es cero?
+C 0x89a3 X de la figura, a A
+C 0x89a4 X de la figura: es cero?
 C 0x89a5 acarreo: se_ve_a_lo_ancho dice que no
 C 0x89a6 sale de se_ve_a_lo_ancho si es cero
 C 0x89a9 adelante, a 0x89BD: columnas que se ven
-C 0x89ab HL pasa a DE: columnas que se quedan fuera por la izquierda
+C 0x89ab HL pasa a DE: X de la figura
 C 0x89ac ancho de la ventana, en medias losetas
-C 0x89af ancho de la ventana, en medias losetas - columnas que se quedan fuera por la
+C 0x89af ancho de la ventana, en medias losetas - X de la figura
 C 0x89b1 sale de se_ve_a_lo_ancho si hay acarreo: ancho de la ventana, en medias losetas
 C 0x89b2 acarreo: se_ve_a_lo_ancho dice que no
 C 0x89b3 sale de se_ve_a_lo_ancho si es cero
 C 0x89b4 ancho de la ventana, en medias losetas, byte bajo, a A
-C 0x89b5 fila de la pieza o la figura
-C 0x89b9 ancho de la ventana, contra fila de la pieza o la figura, byte bajo
+C 0x89b5 ancho de la pieza o la figura
+C 0x89b9 ancho de la ventana, contra ancho de la pieza o la figura, byte bajo
 C 0x89ba si: adelante, a 0x89BD: columnas que se ven
-C 0x89bc fila de la pieza o la figura, byte bajo, a A
+C 0x89bc ancho de la pieza o la figura, byte bajo, a A
 C 0x89bd guarda columnas que se ven
-C 0x89c0 columnas que se quedan fuera por la izquierda, a A
-C 0x89c1 guarda alto de la pieza o la figura
+C 0x89c0 X de la figura, a A
+C 0x89c1 guarda columna donde empieza lo que se ve
 C 0x89c4 sin acarreo; Z si A es cero
 C 0x89c5 fin de se_ve_a_lo_ancho
 C 0x89c7 Y de la ventana, en losetas
 C 0x89ca x 8: Y de la ventana, en losetas
 C 0x89cb x 8: Y de la ventana, en losetas
 C 0x89cc x 8: Y de la ventana, en losetas
-C 0x89cd ancho del trozo
+C 0x89cd Y de la figura, o fila del mapa donde se monta
 C 0x89d1 HL pasa a DE: Y de la ventana, en losetas
 C 0x89d2 A a cero, y sin acarreo
-C 0x89d3 ancho del trozo - Y de la ventana, en losetas
+C 0x89d3 Y de la figura - Y de la ventana, en losetas
 C 0x89d5 empieza por encima de la ventana
-C 0x89d8 columna de la pieza o la figura
-C 0x89dd ancho del trozo + DE
+C 0x89d8 alto de la pieza o la figura
+C 0x89dd Y de la figura + DE
 C 0x89de el acarreo, del reves: ahora avisa de lo contrario
 C 0x89df sale de se_ve_a_lo_alto si hay acarreo
-C 0x89e0 ancho del trozo, byte bajo, a A
-C 0x89e1 ancho del trozo, byte bajo: es cero?
+C 0x89e0 Y de la figura, a A
+C 0x89e1 Y de la figura: es cero?
 C 0x89e2 acarreo: se_ve_a_lo_alto dice que no
 C 0x89e3 sale de se_ve_a_lo_alto si es cero
 C 0x89e6 adelante, a 0x89FA: filas que se ven
 C 0x89e8 HL pasa a DE, y al reves
 C 0x89e9 alto de la ventana, en puntos
-C 0x89ec alto de la ventana, en puntos - ancho del trozo
+C 0x89ec alto de la ventana, en puntos - Y de la figura
 C 0x89ee sale de se_ve_a_lo_alto si hay acarreo: alto de la ventana, en puntos
 C 0x89ef acarreo: se_ve_a_lo_alto dice que no
 C 0x89f0 sale de se_ve_a_lo_alto si es cero
 C 0x89f1 alto de la ventana, en puntos, byte bajo, a A
-C 0x89f2 columna de la pieza o la figura
-C 0x89f6 alto de la ventana, en puntos, byte bajo, contra columna de la pieza o la figura
+C 0x89f2 alto de la pieza o la figura
+C 0x89f6 alto de la ventana, en puntos, byte bajo, contra alto de la pieza o la figura, byte bajo
 C 0x89f7 si: adelante, a 0x89FA: filas que se ven
-C 0x89f9 columna de la pieza o la figura, byte bajo, a A
+C 0x89f9 alto de la pieza o la figura, byte bajo, a A
 C 0x89fa guarda filas que se ven
-C 0x89fd ancho del trozo, byte bajo, a A
-C 0x89fe guarda ancho de la pieza o la figura
+C 0x89fd Y de la figura, a A
+C 0x89fe guarda fila donde empieza lo que se ve
 C 0x8a01 sin acarreo; Z si A es cero
 C 0x8a02 fin de se_ve_a_lo_alto
 C 0x8a06 fin de dir_colores_vram
